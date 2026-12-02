@@ -9,7 +9,7 @@ export const axisPanel = (n) =>
   !n.axes
     ? ''
     : `
-      <div data-axes class="[font-variation-settings:normal] grid w-full max-h-[16cqh] grid-cols-[auto_1fr_auto] items-center gap-x-[2cqw] gap-y-[.5cqw] overflow-y-auto overscroll-contain text-[2.6cqw] text-left">${Object.entries(
+      <div data-axes class="[font-variation-settings:normal] in-data-vs:hidden grid w-full max-h-[16cqh] grid-cols-[auto_1fr_auto] items-center gap-x-[2cqw] gap-y-[.5cqw] overflow-y-auto overscroll-contain text-[2.6cqw] text-left">${Object.entries(
         n.axes,
       )
         .map(

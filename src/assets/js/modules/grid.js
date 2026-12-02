@@ -145,7 +145,7 @@ export function init(root = document) {
         // Detailansicht: nur wenn Poster A (Karte 1) sichtbar ist, dessen Hero wechselt mit
         const c = current();
         i = c.i;
-        if (!c.card || c.card.previousElementSibling || tick++ % 3) return; // große Karte: nur jeder 3. Tick (3,6 s)
+        if (!c.card || c.card.previousElementSibling || state.vs || tick++ % 3) return; // große Karte: nur jeder 3. Tick (3,6 s); im Vergleich steht der Hero still
         span = c.card.querySelector('[data-vt="hero"]');
         t = state.tiles[i];
       } else {

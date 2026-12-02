@@ -1,13 +1,16 @@
 // @ts-check
 import { BASE, DETAILS, query, state } from '../state.js';
+import { esc } from '../utils/html.js';
 import { name, transition } from '../utils/viewTransition.js';
 import { heroText } from './cards/card1.js';
 import { acc, content } from './cards/index.js';
 import { prepare } from './print.js';
+import { go } from './router.js'; // ponytail: Zyklus router ↔ detail ist unkritisch, go() läuft erst bei Klicks
 
 /** @type {HTMLDialogElement} */ let detail;
 /** @type {HTMLElement} */ let cards;
 /** @type {HTMLElement} */ let dots;
+/** @type {HTMLElement} */ let vs;
 
 /** Detailkarten einer Row erst bei Bedarf erzeugen (Row ± 1 Bildschirm im Dialog, oder direkt per show()). @param {HTMLElement} row */
 function fill(row) {
@@ -52,10 +55,45 @@ const syncUrl = () => {
   urlTimer = setTimeout(() => {
     if (!detail.open) return;
     const n = state.nodes[current().i];
-    history.replaceState(null, '', `${BASE}${n.slug}${query()}#${state.col + 1}`);
+    history.replaceState(null, '', `${BASE}${n.slug}${query({ vs: state.vs })}#${state.col + 1}`);
     document.title = n.pageTitle;
     prepare(n);
+    compare();
   }, 150);
+};
+
+/** URL einer Detailansicht von Node a mit Vergleichsschrift b ('' = ohne), Karte 1. @param {string} a @param {string} b */
+const vsUrl = (a, b) => `${BASE}${a}${query({ vs: b })}#1`;
+
+/**
+ * Vergleich (?vs=slug): Poster A der Schrift B liegt über der sichtbaren Karte (nur Karte 1), rechts der Trennlinie.
+ * B bekommt den Hero von A, damit dieselben Zeichen übereinanderliegen.
+ */
+let vsKey = '';
+function compare() {
+  const { i, card } = current();
+  const a = state.nodes[i];
+  const b = state.nodes.find((n) => n.slug === state.vs);
+  document.querySelector('#vs-end')?.toggleAttribute('hidden', !state.vs);
+  vs.hidden = !(detail.open && a && b && b !== a && card && state.col === 0);
+  detail.toggleAttribute('data-vs', !!state.vs); // Achsen-Panel aus (in-data-vs:hidden), sonst liegen A und B nicht übereinander
+  if (vs.hidden || !a || !b || !card) return;
+  const key = `${a.slug}|${b.slug}|${a.heroletter}`;
+  if (key !== vsKey) {
+    vsKey = key;
+    const sec = /** @type {HTMLElement} */ (vs.querySelector('#vs-card'));
+    sec.style.cssText = acc(b);
+    sec.innerHTML = content({ ...b, heroletter: a.heroletter }, 0);
+    /** @type {HTMLElement} */ (vs.querySelector('#vs-a')).textContent = a.title;
+    /** @type {HTMLElement} */ (vs.querySelector('#vs-b')).textContent = b.title;
+  }
+  vs.style.width = `${card.clientWidth}px`; // wie die Karte (ohne Scrollbalken des Dialogs), sonst rechnen die cqw anders
+}
+
+/** Seiten tauschen: B wird Node, A Vergleichsschrift. */
+const swap = () => {
+  const a = state.nodes[current().i];
+  if (state.vs && a) go(vsUrl(state.vs, a.slug));
 };
 
 /**
@@ -74,6 +112,7 @@ export function show(i, c) {
   for (const r of cards.children) r.scrollLeft = c * r.clientWidth;
   setDot(c);
   prepare(state.nodes[i]);
+  compare();
 }
 
 /**
@@ -117,6 +156,7 @@ export function init(root = document) {
   detail = /** @type {HTMLDialogElement} */ (d);
   cards = /** @type {HTMLElement} */ (c);
   dots = /** @type {HTMLElement} */ (dt);
+  vs = /** @type {HTMLElement} */ (root.querySelector('#vs'));
 
   // leere Rows (h-dvh-Platzhalter, damit Snap/offsetTop stimmen) in einem Rutsch einfügen
   cards.innerHTML = state.nodes
@@ -166,6 +206,40 @@ export function init(root = document) {
     true,
   );
   detail.addEventListener('scroll', syncUrl);
+  // Vergleich: beim Scrollen aus (die Karte darunter bewegt sich), syncUrl() blendet ihn danach wieder ein
+  for (const el of [cards, detail]) el.addEventListener('scroll', () => (vs.hidden = true), true);
+
+  // Trennlinie: Ziehen verschiebt, Antippen (Wert unverändert) tauscht die Seiten
+  const range = /** @type {HTMLInputElement} */ (vs.querySelector('#vs-range'));
+  let down = 0;
+  range.addEventListener('input', () => vs.style.setProperty('--split', range.value));
+  range.addEventListener('pointerdown', () => (down = +range.value));
+  range.addEventListener('click', () => Math.abs(+range.value - down) < 0.01 && swap());
+
+  // Auswahl der Vergleichsschrift: Datalist über alle Titel
+  const input = /** @type {HTMLInputElement} */ (root.querySelector('#vs-input'));
+  const pick = /** @type {HTMLElement} */ (root.querySelector('#vs-pick'));
+  /** @type {HTMLElement} */ (root.querySelector('#vs-list')).innerHTML = state.nodes
+    .map((n) => `<option value="${esc(n.title)}"></option>`)
+    .join('');
+  pick.addEventListener('toggle', (e) => {
+    if (/** @type {ToggleEvent} */ (e).newState !== 'open') return;
+    input.value = '';
+    input.focus();
+  });
+  input.addEventListener('change', () => {
+    const v = input.value.trim().toLowerCase();
+    const b = state.nodes.find((n) => n.title.toLowerCase() === v);
+    const a = state.nodes[current().i];
+    if (!b || !a) return;
+    pick.hidePopover();
+    go(vsUrl(a.slug, b.slug));
+  });
+  root.querySelector('#vs-end')?.addEventListener('click', () => {
+    pick.hidePopover();
+    const a = state.nodes[current().i];
+    if (a) go(`${BASE}${a.slug}${query()}#${state.col + 1}`);
+  });
   addEventListener('beforeprint', () => detail.open && prepare(state.nodes[current().i]));
 
   // Navigation per Pfeil-Buttons und Tastatur: ←/h →/l = Detailkarte, ↑/k ↓/j = Node
@@ -184,9 +258,12 @@ export function init(root = document) {
   root.querySelector('#prev')?.addEventListener('click', () => stepCol(-1));
   root.querySelector('#next')?.addEventListener('click', () => stepCol(1));
   detail.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || /** @type {Element} */ (e.target).closest('input,textarea,select'))
-      return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
+    const field = /** @type {Element} */ (e.target).closest('input,textarea,select');
+    // x tauscht auch, wenn ein Schieberegler (Trennlinie, Achse) den Fokus hat; Pfeile bleiben beim Regler
+    if (k === 'x' && (!field || field.matches('[type=range]'))) return swap();
+    if (field) return;
     const move = {
       arrowleft: () => stepCol(-1),
       h: () => stepCol(-1),

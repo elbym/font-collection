@@ -33,3 +33,40 @@ html[data-dir='close']::view-transition-image-pair(node) {
     animation-duration: 0s;
   }
 }
+/* Vergleich: nur der Griff (Linie in voller Höhe mit Kreis) fängt Zeiger, die Spur lässt Wischen und Scrollen durch.
+   Breite 44px muss zu --x in index.html (#vs) passen. */
+.vs-range {
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  pointer-events: none;
+  --grip: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  --knob: radial-gradient(circle, var(--vs-bg) 0 13px, currentColor 13.5px 15.5px, transparent 16px);
+  --vs-bg: white;
+}
+@media (prefers-color-scheme: dark) {
+  .vs-range {
+    --vs-bg: #0a0a0a;
+  }
+}
+.vs-range::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  cursor: ew-resize;
+  width: 44px;
+  height: 100dvh;
+  background: var(--knob), var(--grip);
+}
+.vs-range::-moz-range-thumb {
+  pointer-events: auto;
+  cursor: ew-resize;
+  width: 44px;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: var(--knob), var(--grip);
+}
+.vs-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

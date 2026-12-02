@@ -48,6 +48,7 @@ function route(animate = true) {
   state.tag = p.get('tag') || '';
   state.q = p.get('q') || '';
   state.sort = p.get('sort') || '';
+  state.vs = p.get('vs') || '';
   if (search.value.trim() !== state.q) search.value = state.q; // nicht beim Tippen überschreiben (Leerzeichen am Ende, Cursor)
   sort.value = state.sort;
   applyFilter();

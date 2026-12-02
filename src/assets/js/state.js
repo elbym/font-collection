@@ -40,6 +40,8 @@ export const state = {
   q: '',
   /** Sortierung des Rasters (?sort=alt|neu, '' = A–Z) */
   sort: '',
+  /** Vergleichsschrift der Detailansicht (?vs=slug, '' = kein Vergleich) */
+  vs: '',
   /** Kacheln und Detail-Rows nach Node-Index (die DOM-Reihenfolge folgt der Sortierung, der Index nicht) */
   /** @type {HTMLElement[]} */
   tiles: [],
@@ -47,7 +49,7 @@ export const state = {
   rows: [],
 };
 
-/** Query aus Tag-Filter, Suche und Sortierung ('' ohne alles), hängt an Raster- und Detail-URLs. @param {Partial<{tag: string, q: string, sort: string}>} [over] */
+/** Query aus Tag-Filter, Suche und Sortierung ('' ohne alles), hängt an Raster- und Detail-URLs; `vs` nur, wenn übergeben (Detail-URLs). @param {Partial<{tag: string, q: string, sort: string, vs: string}>} [over] */
 export const query = (over = {}) => {
   const p = new URLSearchParams(
     Object.entries({ tag: state.tag, q: state.q.trim(), sort: state.sort, ...over }).filter(([, v]) => v),
