@@ -18,12 +18,14 @@ const home = () => BASE + query();
 /** Seitentitel der Startseite (og:site_name aus index.html); Schriften haben `pageTitle` aus fonts.json. */
 const SITE = document.querySelector('meta[property="og:site_name"]')?.getAttribute('content') || document.title;
 
+/** Suchtext trifft Name, Autor oder Tag (Top-Bar und Vergleichsauswahl). @param {import('../state.js').Node} n @param {string} q klein geschrieben */
+export const matches = (n, q) => !q || [n.title, n.author, ...(n.tags ?? [])].some((s) => s?.toLowerCase().includes(q));
+
 /** Tag-Filter und Suchtext (Name, Autor, Tags); gilt auch in der Detailansicht. */
 function applyFilter() {
   const q = state.q.trim().toLowerCase();
   const hit = (/** @type {import('../state.js').Node} */ n) =>
-    (!state.tag || (state.tag === 'Star' ? !!n.favorite : !!n.tags?.includes(state.tag))) &&
-    (!q || [n.title, n.author, ...(n.tags ?? [])].some((s) => s?.toLowerCase().includes(q)));
+    (!state.tag || (state.tag === 'Star' ? !!n.favorite : !!n.tags?.includes(state.tag))) && matches(n, q);
   state.nodes.forEach((n, k) => {
     const h = !hit(n);
     state.tiles[k].hidden = h;

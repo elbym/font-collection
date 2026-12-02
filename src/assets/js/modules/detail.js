@@ -5,7 +5,7 @@ import { name, transition } from '../utils/viewTransition.js';
 import { heroText } from './cards/card1.js';
 import { acc, content } from './cards/index.js';
 import { prepare } from './print.js';
-import { go } from './router.js'; // ponytail: Zyklus router ↔ detail ist unkritisch, go() läuft erst bei Klicks
+import { go, matches } from './router.js'; // ponytail: Zyklus router ↔ detail ist unkritisch, go() läuft erst bei Klicks
 
 /** @type {HTMLDialogElement} */ let detail;
 /** @type {HTMLElement} */ let cards;
@@ -216,25 +216,47 @@ export function init(root = document) {
   range.addEventListener('pointerdown', () => (down = +range.value));
   range.addEventListener('click', () => Math.abs(+range.value - down) < 0.01 && swap());
 
-  // Auswahl der Vergleichsschrift: Datalist über alle Titel
+  // Auswahl der Vergleichsschrift: eigene Trefferliste (Name, Autor, Tags wie die Top-Bar; <datalist> zeigte z. B. auf iOS nichts).
+  // Leeres Feld: die Alternativen aus der meta.yaml, soweit in der Sammlung. Titel in der jeweiligen Schrift, darum max. 20.
   const input = /** @type {HTMLInputElement} */ (root.querySelector('#vs-input'));
   const pick = /** @type {HTMLElement} */ (root.querySelector('#vs-pick'));
-  /** @type {HTMLElement} */ (root.querySelector('#vs-list')).innerHTML = state.nodes
-    .map((n) => `<option value="${esc(n.title)}"></option>`)
-    .join('');
+  const hits = /** @type {HTMLElement} */ (root.querySelector('#vs-hits'));
+  const list = () => {
+    const a = state.nodes[current().i];
+    const q = input.value.trim().toLowerCase();
+    const found = q
+      ? state.nodes.filter((n) => n !== a && matches(n, q))
+      : (a?.alternatives ?? []).flatMap((t) => state.nodes.filter((n) => n.title.toLowerCase() === t.toLowerCase()));
+    hits.innerHTML = found
+      .slice(0, 20)
+      .map(
+        (n) =>
+          `<li><button data-slug="${esc(n.slug)}" class="${n.family} w-full truncate rounded-lg px-3 py-2 text-left text-lg hover:bg-neutral-500/15 focus-visible:bg-neutral-500/15">${esc(n.title)}</button></li>`,
+      )
+      .join('');
+  };
+  /** @param {string|undefined} slug */
+  const choose = (slug) => {
+    const a = state.nodes[current().i];
+    if (!slug || !a) return;
+    pick.hidePopover();
+    go(vsUrl(a.slug, slug));
+  };
   pick.addEventListener('toggle', (e) => {
     if (/** @type {ToggleEvent} */ (e).newState !== 'open') return;
     input.value = '';
+    list();
     input.focus();
   });
-  input.addEventListener('change', () => {
-    const v = input.value.trim().toLowerCase();
-    const b = state.nodes.find((n) => n.title.toLowerCase() === v);
-    const a = state.nodes[current().i];
-    if (!b || !a) return;
-    pick.hidePopover();
-    go(vsUrl(a.slug, b.slug));
+  input.addEventListener('input', list);
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault(); // sonst klickt derselbe Tastendruck nach dem Schließen den fokussierten Knopf (×)
+    choose(hits.querySelector('button')?.dataset.slug); // Enter = erster Treffer
   });
+  hits.addEventListener('click', (e) =>
+    choose(/** @type {HTMLElement|null} */ (/** @type {Element} */ (e.target).closest('[data-slug]'))?.dataset.slug),
+  );
   root.querySelector('#vs-end')?.addEventListener('click', () => {
     pick.hidePopover();
     const a = state.nodes[current().i];

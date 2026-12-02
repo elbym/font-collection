@@ -129,12 +129,11 @@
         <label for="vs-input" class="mb-2 block text-sm">Vergleichen mit …</label>
         <input
           id="vs-input"
-          list="vs-list"
           autocomplete="off"
           placeholder="Schrift suchen"
           class="w-full rounded-full border border-neutral-500/50 bg-transparent px-3 py-1"
         />
-        <datalist id="vs-list"></datalist>
+        <ul id="vs-hits" class="mt-2 max-h-[50dvh] overflow-y-auto"></ul>
         <button id="vs-end" class="mt-3 text-sm underline">Vergleich beenden</button>
       </div>
       <!-- Vergleich (?vs=slug): Poster A der Schrift B liegt über der Karte, sichtbar rechts der Trennlinie;
