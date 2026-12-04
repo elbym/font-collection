@@ -4,6 +4,7 @@ import { esc } from '../utils/html.js';
 import { name, transition } from '../utils/viewTransition.js';
 import { heroText } from './cards/card1.js';
 import { acc, content } from './cards/index.js';
+import { cardDeco } from './deco.js';
 import { prepare } from './print.js';
 import { go, matches } from './router.js'; // ponytail: Zyklus router ↔ detail ist unkritisch, go() läuft erst bei Klicks
 
@@ -19,7 +20,7 @@ function fill(row) {
   row.innerHTML = Array.from(
     { length: DETAILS },
     (_, c) => `
-        <section style="${acc(n)}" class="acc relative bg-white dark:bg-neutral-950 [container-type:size] [content-visibility:auto] snap-start snap-always shrink-0 w-full h-dvh flex flex-col items-center justify-center p-6 text-center text-base sm:text-[1.25rem]">${content(n, c)}</section>`,
+        <section style="${acc(n)}" class="acc relative bg-white dark:bg-neutral-950 [container-type:size] [content-visibility:auto] snap-start snap-always shrink-0 w-full h-dvh flex flex-col items-center justify-center p-6 text-center text-base sm:text-[1.25rem]">${content(n, c)}${cardDeco(n, c)}</section>`,
   ).join('');
   row.scrollLeft = state.col * row.clientWidth;
 }
