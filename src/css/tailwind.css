@@ -3,5 +3,25 @@
 @source "../assets/js";
 @source "../alternatives.njk";
 @source "../network.njk";
+
+/* Hell/Dunkel: ohne Wahl folgt dark: dem System, html[data-theme] (Umschalter, main.js; gespeichert in localStorage.theme) überstimmt es. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme='light'], [data-theme='light'] *)) {
+      @slot;
+    }
+  }
+}
+
+/* Dark Mode weicher: neutral-950 (Hintergrund) und neutral-50 (Text) stehen nur in dark:-Klassen.
+   Statt #0a0a0a auf #fafafa ein dunkles Grau und gedämpftes Off-White (Kontrast ~14:1 statt ~19:1).
+   --vs-bg in app.css muss zu neutral-950 passen. */
+@theme {
+  --color-neutral-950: #121212;
+  --color-neutral-50: #e3e3e0;
+}
 @import './app.css';
 @import './print.css';

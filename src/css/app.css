@@ -22,9 +22,7 @@ html[data-dir='close']::view-transition-image-pair(node) {
 /* Akzentfarbe der Schrift (--accent, inline gesetzt): auf hellem Grund abgedunkelt, auf dunklem aufgehellt */
 .acc {
   --accent-ui: color-mix(in oklab, var(--accent), black 15%);
-}
-@media (prefers-color-scheme: dark) {
-  .acc {
+  @variant dark {
     --accent-ui: color-mix(in oklab, var(--accent), white 25%);
   }
 }
@@ -43,10 +41,8 @@ html[data-dir='close']::view-transition-image-pair(node) {
   --grip: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
   --knob: radial-gradient(circle, var(--vs-bg) 0 13px, currentColor 13.5px 15.5px, transparent 16px);
   --vs-bg: white;
-}
-@media (prefers-color-scheme: dark) {
-  .vs-range {
-    --vs-bg: #0a0a0a;
+  @variant dark {
+    --vs-bg: #121212; /* wie neutral-950 (tailwind.css) */
   }
 }
 .vs-range::-webkit-slider-thumb {
