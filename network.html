@@ -7,6 +7,7 @@
   <meta name="description" content="Schriften, Schlagwörter und Designer als Netzwerk: Wer ist womit verbunden?">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tailwind.css">
+  <script>try { if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme; } catch {}</script>
 </head>
 <body class="flex h-dvh flex-col bg-neutral-100 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50">
 <header class="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-3 px-3 sm:px-4 bg-neutral-100/80 backdrop-blur dark:bg-neutral-950/80 border-b border-neutral-300 dark:border-neutral-800">
@@ -55,7 +56,8 @@
     }
   };
 
-  const dark = matchMedia('(prefers-color-scheme: dark)');
+  // Hell/Dunkel wie die Seite: gespeicherte Wahl (html[data-theme]) vor System
+  const dark = { get matches() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; } };
   const el = document.getElementById('net');
   const r = (n) => 3 + Math.sqrt(n.deg) * 2;
   const graph = ForceGraph()(el)

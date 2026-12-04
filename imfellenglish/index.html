@@ -18,13 +18,19 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="IM Fell English – Schriftmuster">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://elbym.github.io/font-collection/imfellenglish/#font","name":"IM Fell English","url":"https://elbym.github.io/font-collection/imfellenglish/","description":"IM Fell English ist Igino Marinis digitale Nachbildung der Drucktypen, die Bischof John Fell im 17. Jahrhundert für die Oxford University Press sammelte. Marini hat die Unregelmäßigkeiten des Bleisatzes bewusst erhalten, sodass Texte wie aus einem alten Buch gedruckt wirken. Es gibt keinen fetten Schnitt.","genre":"Serif","keywords":"Serif, Historisch","creditText":"Igino Marini","dateCreated":"2007","license":"https://openfontlicense.org/open-font-license-official-text/","sameAs":"https://iginomarini.com/fell/","image":"https://elbym.github.io/font-collection/og/imfellenglish.png","isPartOf":{"@id":"https://elbym.github.io/font-collection/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://elbym.github.io/font-collection/imfellenglish/#font","name":"IM Fell English","url":"https://elbym.github.io/font-collection/imfellenglish/","description":"IM Fell English ist Igino Marinis digitale Nachbildung der Drucktypen, die Bischof John Fell im 17. Jahrhundert für die Oxford University Press sammelte. Marini hat die Unregelmäßigkeiten des Bleisatzes bewusst erhalten, sodass Texte wie aus einem alten Buch gedruckt wirken. Es gibt keinen fetten Schnitt.","genre":"Serif","keywords":"Serif, Historisch, Warhammer","creditText":"Igino Marini","dateCreated":"2007","license":"https://openfontlicense.org/open-font-license-official-text/","sameAs":"https://iginomarini.com/fell/","image":"https://elbym.github.io/font-collection/og/imfellenglish.png","isPartOf":{"@id":"https://elbym.github.io/font-collection/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Font Collection elbym","item":"https://elbym.github.io/font-collection/"},{"@type":"ListItem","position":2,"name":"IM Fell English","item":"https://elbym.github.io/font-collection/imfellenglish/"}]}</script>
   <!-- /seo -->
     <base href="/font-collection/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="tailwind.css" />
+    <script>
+      // Gespeicherte Hell/Dunkel-Wahl vor dem ersten Zeichnen setzen (sonst blitzt das System-Schema kurz auf)
+      try {
+        if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+      } catch {}
+    </script>
     <!-- Direktaufruf einer Schrift (/<slug>#2): Raster bis zum Öffnen des Dialogs ausblenden, sonst blitzt es kurz durch (main.js entfernt das Attribut) -->
     <script>
       if (location.pathname !== new URL(document.baseURI).pathname) document.documentElement.dataset.direct = '';
@@ -79,6 +85,18 @@
       <a href="https://github.com/elbym/font-collection" target="_blank" rel="noopener" class="text-sm underline"
         >GitHub</a
       >
+      <button id="about-open" class="text-sm underline">Über</button>
+      <button
+        id="theme"
+        aria-label="Hell/Dunkel umschalten"
+        title="Hell/Dunkel"
+        class="grid size-8 shrink-0 place-items-center rounded-full hover:bg-neutral-500/20"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+        </svg>
+      </button>
     </header>
 
     <!-- Rasterübersicht: Kacheln werden unten aus `nodes` erzeugt -->
@@ -113,8 +131,136 @@
       >
         ›
       </button>
+      <button
+        id="vs-open"
+        popovertarget="vs-pick"
+        aria-label="Mit anderer Schrift vergleichen"
+        title="Vergleichen"
+        class="fixed top-3 right-16 z-10 size-11 rounded-full bg-neutral-500/20 text-xl leading-none [@media(hover:hover)]:backdrop-blur hover:bg-neutral-500/40"
+      >
+        ⇆
+      </button>
+      <!-- Auswahl der Vergleichsschrift (natives Popover + Datalist, detail.js) -->
+      <div
+        id="vs-pick"
+        popover
+        class="m-auto w-[min(90vw,24rem)] rounded-2xl p-4 bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-50 shadow-xl backdrop:bg-black/30"
+      >
+        <label for="vs-input" class="mb-2 block text-sm">Vergleichen mit …</label>
+        <input
+          id="vs-input"
+          autocomplete="off"
+          placeholder="Schrift suchen"
+          class="w-full rounded-full border border-neutral-500/50 bg-transparent px-3 py-1"
+        />
+        <ul id="vs-hits" class="mt-2 max-h-[50dvh] overflow-y-auto"></ul>
+        <button id="vs-end" class="mt-3 text-sm underline">Vergleich beenden</button>
+      </div>
+      <!-- Vergleich (?vs=slug): dieselbe Karte (1 oder 2) der Schrift B liegt über der Karte, sichtbar rechts der Trennlinie;
+         --split (0–1) setzt der Griff, --x ist die Linie in px (Daumenbreite 44px wie in app.css) -->
+      <div
+        id="vs"
+        hidden
+        class="fixed inset-y-0 left-0 z-[5] pointer-events-none [--split:.5] [--x:calc(22px+var(--split)*(100%-44px))]"
+      >
+        <section
+          id="vs-card"
+          class="acc absolute inset-0 bg-white dark:bg-neutral-950 [container-type:size] flex flex-col items-center justify-center p-6 text-center text-base sm:text-[1.25rem] [clip-path:inset(0_0_0_var(--x))]"
+        ></section>
+        <span
+          id="vs-a"
+          class="absolute bottom-12 right-[calc(100%-var(--x)+.75rem)] max-w-[40vw] truncate rounded-full bg-neutral-500/20 px-3 py-1 text-sm [@media(hover:hover)]:backdrop-blur"
+        ></span>
+        <span
+          id="vs-b"
+          class="absolute bottom-12 left-[calc(var(--x)+.75rem)] max-w-[40vw] truncate rounded-full bg-neutral-500/20 px-3 py-1 text-sm [@media(hover:hover)]:backdrop-blur"
+        ></span>
+        <input
+          id="vs-range"
+          type="range"
+          min="0"
+          max="1"
+          step="0.001"
+          value="0.5"
+          aria-label="Trennlinie verschieben (Antippen tauscht die Seiten)"
+          class="vs-range absolute inset-0 h-full w-full"
+        />
+      </div>
       <div id="dots" class="fixed bottom-4 inset-x-0 z-10 flex justify-center gap-2 pointer-events-none"></div>
       <div id="cards"></div>
+    </dialog>
+
+    <!-- Über: Beschreibung und Tastatur (main.js: Knopf in der Top-Bar, ? öffnet/schließt, Klick daneben schließt).
+         Neue Tastenkürzel hier eintragen. -->
+    <dialog
+      id="about"
+      aria-labelledby="about-title"
+      class="m-auto max-h-[85dvh] w-[min(42rem,92vw)] rounded-xl bg-white p-0 text-neutral-900 shadow-2xl backdrop:bg-black/50 dark:bg-neutral-900 dark:text-neutral-50"
+    >
+      <div
+        class="space-y-4 p-5 leading-relaxed [&_kbd]:rounded [&_kbd]:border [&_kbd]:border-neutral-500/50 [&_kbd]:px-1 [&_kbd]:font-sans [&_kbd]:text-sm"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <h2 id="about-title" class="text-lg font-semibold">Font Collection elbym</h2>
+          <button id="about-close" class="rounded-md border border-neutral-500/50 px-2 py-0.5" aria-label="Schließen">
+            ✕
+          </button>
+        </div>
+        <p>
+          Eine Sammlung freier Schriften. Jede Kachel zeigt die Heroletter einer Schrift, ein Klick öffnet sie mit drei
+          Karten: Poster A (Zeichensatz), Specimen (Schnitte, Wasserfall, Fließtext; bei Monospace-Schriften eine
+          Code-Ansicht) und Infos (Designer, Lizenz, Quelle).
+        </p>
+        <section>
+          <h3 class="font-semibold">Tastatur</h3>
+          <ul class="mt-1 list-disc pl-5">
+            <li>Übersicht: <kbd>Tab</kbd> von Kachel zu Kachel, <kbd>Enter</kbd> öffnet die Schrift</li>
+            <li><kbd>←</kbd> <kbd>→</kbd> oder <kbd>H</kbd> <kbd>L</kbd>: vorherige / nächste Karte</li>
+            <li>
+              <kbd>↑</kbd> <kbd>↓</kbd> oder <kbd>K</kbd> <kbd>J</kbd>: vorherige / nächste Schrift (in Filter und
+              Sortierung der Übersicht)
+            </li>
+            <li><kbd>X</kbd>: im Vergleich die Seiten tauschen</li>
+            <li><kbd>Esc</kbd>: zurück zur Übersicht</li>
+            <li><kbd>?</kbd>: diese Hilfe öffnen und schließen</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="font-semibold">Bedienung</h3>
+          <ul class="mt-1 list-disc pl-5">
+            <li>Suche nach Name, Designer und Schlagwort; die Pills filtern nach Kategorie, ★ zeigt Favoriten.</li>
+            <li>„Eigener Text …“ setzt einen Vorschautext in alle Kacheln.</li>
+            <li>
+              ⇆ vergleicht auf Poster A und Specimen mit einer anderen Schrift; die Trennlinie ziehen, Antippen tauscht
+              die Seiten.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" class="inline size-[1em] align-[-.125em]" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+              </svg>
+              schaltet hell / dunkel um; ohne Wahl folgt die Seite der Systemeinstellung.
+            </li>
+            <li>Jede Ansicht hat ihre eigene Adresse (Schrift, Karte, Filter, Vergleich) und lässt sich teilen.</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="font-semibold">Lizenzen</h3>
+          <p>
+            Alle Schriften stehen unter ihren eigenen freien Lizenzen; Lizenz und Quelle stehen auf der Infokarte jeder
+            Schrift. Gebaut mit Eleventy und
+            <a class="underline" href="https://tailwindcss.com/" target="_blank" rel="noopener">Tailwind CSS</a> (MIT),
+            die Netzwerk-Ansicht nutzt
+            <a class="underline" href="https://github.com/vasturiano/force-graph" target="_blank" rel="noopener"
+              >force-graph</a
+            >
+            (MIT). Quelltext auf
+            <a class="underline" href="https://github.com/elbym/font-collection" target="_blank" rel="noopener"
+              >GitHub</a
+            >.
+          </p>
+        </section>
+      </div>
     </dialog>
 
     <!-- Druckansicht (LaTeX-Look): wird von print.js für die aktuelle Schrift gefüllt, nur in @media print sichtbar -->

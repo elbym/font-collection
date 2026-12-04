@@ -1,0 +1,15 @@
+title: Lilex
+url: https://github.com/mishamyrt/Lilex
+
+tags: Monospace, Coding, Variable
+alternatives: [IBM Plex Mono, JetBrains Mono, Fira Code, Cascadia Code]
+
+fontauthor: Mikhael Khrustik
+fontyear: 2019
+
+heroletter: 1i
+heroword: Ligatur
+color: mediumseagreen
+
+content: |
+  Lilex baut auf IBM Plex Mono auf und erweitert sie für die Arbeit mit Code: Ligaturen für Operatoren wie =>, != oder ---, Powerline-Symbole, Griechisch und eine variable Gewichtsachse von Thin bis Bold. Die Ligaturen verändern nur die Darstellung, der Quelltext bleibt reines ASCII. Zed nutzt Lilex als Standardschrift (ZedMono).

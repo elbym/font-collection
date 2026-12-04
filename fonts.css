@@ -458,6 +458,26 @@
   font-display: swap;
 }
 
+.f-pirataone { font-family: f-pirataone; }
+
+.f-pirataone-s { font-family: f-pirataone-s; }
+
+@font-face {
+  font-family: f-pirataone;
+  src: url("webfonts/blackletter/PirataOne/PirataOne-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-pirataone-s;
+  src: url("webfonts-latin/blackletter/PirataOne/PirataOne-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .f-uncialantiqua { font-family: f-uncialantiqua; }
 
 .f-uncialantiqua-s { font-family: f-uncialantiqua-s; }
@@ -997,6 +1017,26 @@
 @font-face {
   font-family: f-delagothicone-s;
   src: url("webfonts-latin/display/DelaGothicOne/DelaGothicOne-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.f-michroma { font-family: f-michroma; }
+
+.f-michroma-s { font-family: f-michroma-s; }
+
+@font-face {
+  font-family: f-michroma;
+  src: url("webfonts/display/Michroma/Michroma-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-michroma-s;
+  src: url("webfonts-latin/display/Michroma/Michroma-Regular.woff2") format("woff2");
   font-weight: 400 400;
   font-style: normal;
   font-display: swap;
@@ -2238,6 +2278,42 @@
   font-display: swap;
 }
 
+.f-lilex { font-family: f-lilex; }
+
+.f-lilex-s { font-family: f-lilex-s; }
+
+@font-face {
+  font-family: f-lilex;
+  src: url("webfonts/mono/Lilex/Lilex%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-lilex-s;
+  src: url("webfonts-latin/mono/Lilex/Lilex%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-lilex;
+  src: url("webfonts/mono/Lilex/Lilex-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-lilex-s;
+  src: url("webfonts-latin/mono/Lilex/Lilex-Italic%5Bwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 .f-maplemono { font-family: f-maplemono; }
 
 .f-maplemono-s { font-family: f-maplemono-s; }
@@ -2498,6 +2574,142 @@
   font-display: swap;
 }
 
+.f-monoid { font-family: f-monoid; }
+
+.f-monoid-s { font-family: f-monoid-s; }
+
+@font-face {
+  font-family: f-monoid;
+  src: url("webfonts/mono/Monoid/Monoid-Light.woff2") format("woff2");
+  font-weight: 300 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid-s;
+  src: url("webfonts-latin/mono/Monoid/Monoid-Light.woff2") format("woff2");
+  font-weight: 300 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid;
+  src: url("webfonts/mono/Monoid/Monoid-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid-s;
+  src: url("webfonts-latin/mono/Monoid/Monoid-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid;
+  src: url("webfonts/mono/Monoid/Monoid-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid-s;
+  src: url("webfonts-latin/mono/Monoid/Monoid-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid;
+  src: url("webfonts/mono/Monoid/Monoid-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-monoid-s;
+  src: url("webfonts-latin/mono/Monoid/Monoid-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+.f-mononoki { font-family: f-mononoki; }
+
+.f-mononoki-s { font-family: f-mononoki-s; }
+
+@font-face {
+  font-family: f-mononoki;
+  src: url("webfonts/mono/Mononoki/mononoki-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki-s;
+  src: url("webfonts-latin/mono/Mononoki/mononoki-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki;
+  src: url("webfonts/mono/Mononoki/mononoki-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki-s;
+  src: url("webfonts-latin/mono/Mononoki/mononoki-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki;
+  src: url("webfonts/mono/Mononoki/mononoki-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki-s;
+  src: url("webfonts-latin/mono/Mononoki/mononoki-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki;
+  src: url("webfonts/mono/Mononoki/mononoki-BoldItalic.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-mononoki-s;
+  src: url("webfonts-latin/mono/Mononoki/mononoki-BoldItalic.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 .f-recursive { font-family: f-recursive; }
 
 .f-recursive-s { font-family: f-recursive-s; }
@@ -2531,6 +2743,42 @@
   src: url("webfonts-latin/mono/Recursive/Recursive%5BMONO%2CCASL%2Cwght%2Cslnt%2CCRSV%5D.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
+  font-display: swap;
+}
+
+.f-svbasicmanual { font-family: f-svbasicmanual; }
+
+.f-svbasicmanual-s { font-family: f-svbasicmanual-s; }
+
+@font-face {
+  font-family: f-svbasicmanual;
+  src: url("webfonts/mono/SVBasicManual/SVBasicManual-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-svbasicmanual-s;
+  src: url("webfonts-latin/mono/SVBasicManual/SVBasicManual-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-svbasicmanual;
+  src: url("webfonts/mono/SVBasicManual/SVBasicManual-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-svbasicmanual-s;
+  src: url("webfonts-latin/mono/SVBasicManual/SVBasicManual-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -2893,6 +3141,42 @@
 @font-face {
   font-family: f-amstelvar-s;
   src: url("webfonts-latin/sans/Amstelvar/Amstelvar-Italic%5BGRAD%2CYOPQ%2CYTAS%2CYTDE%2CYTFI%2CYTLC%2CYTUC%2Cwdth%2Cwght%2Copsz%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+.f-archivo { font-family: f-archivo; }
+
+.f-archivo-s { font-family: f-archivo-s; }
+
+@font-face {
+  font-family: f-archivo;
+  src: url("webfonts/sans/Archivo/Archivo%5Bwdth%2Cwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-archivo-s;
+  src: url("webfonts-latin/sans/Archivo/Archivo%5Bwdth%2Cwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-archivo;
+  src: url("webfonts/sans/Archivo/Archivo-Italic%5Bwdth%2Cwght%5D.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-archivo-s;
+  src: url("webfonts-latin/sans/Archivo/Archivo-Italic%5Bwdth%2Cwght%5D.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
@@ -7106,6 +7390,42 @@
   font-display: swap;
 }
 
+.f-fondamento { font-family: f-fondamento; }
+
+.f-fondamento-s { font-family: f-fondamento-s; }
+
+@font-face {
+  font-family: f-fondamento;
+  src: url("webfonts/script/Fondamento/Fondamento-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-fondamento-s;
+  src: url("webfonts-latin/script/Fondamento/Fondamento-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-fondamento;
+  src: url("webfonts/script/Fondamento/Fondamento-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-fondamento-s;
+  src: url("webfonts-latin/script/Fondamento/Fondamento-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 .f-greatvibes { font-family: f-greatvibes; }
 
 .f-greatvibes-s { font-family: f-greatvibes-s; }
@@ -7586,6 +7906,74 @@
   font-family: f-alegreya-s;
   src: url("webfonts-latin/serif/Alegreya/Alegreya-BlackItalic.woff2") format("woff2");
   font-weight: 900 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+.f-almendra { font-family: f-almendra; }
+
+.f-almendra-s { font-family: f-almendra-s; }
+
+@font-face {
+  font-family: f-almendra;
+  src: url("webfonts/serif/Almendra/Almendra-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra-s;
+  src: url("webfonts-latin/serif/Almendra/Almendra-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra;
+  src: url("webfonts/serif/Almendra/Almendra-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra-s;
+  src: url("webfonts-latin/serif/Almendra/Almendra-Bold.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra;
+  src: url("webfonts/serif/Almendra/Almendra-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra-s;
+  src: url("webfonts-latin/serif/Almendra/Almendra-Italic.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra;
+  src: url("webfonts/serif/Almendra/Almendra-BoldItalic.woff2") format("woff2");
+  font-weight: 700 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-almendra-s;
+  src: url("webfonts-latin/serif/Almendra/Almendra-BoldItalic.woff2") format("woff2");
+  font-weight: 700 700;
   font-style: italic;
   font-display: swap;
 }
@@ -8350,6 +8738,26 @@
   font-display: swap;
 }
 
+.f-goudybookletter1911 { font-family: f-goudybookletter1911; }
+
+.f-goudybookletter1911-s { font-family: f-goudybookletter1911-s; }
+
+@font-face {
+  font-family: f-goudybookletter1911;
+  src: url("webfonts/serif/GoudyBookletter1911/GoudyBookletter1911-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-goudybookletter1911-s;
+  src: url("webfonts-latin/serif/GoudyBookletter1911/GoudyBookletter1911-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .f-ibmplexserif { font-family: f-ibmplexserif; }
 
 .f-ibmplexserif-s { font-family: f-ibmplexserif-s; }
@@ -8419,6 +8827,26 @@
   src: url("webfonts-latin/serif/IMFellEnglish/IMFellEnglish-Italic.woff2") format("woff2");
   font-weight: 400 400;
   font-style: italic;
+  font-display: swap;
+}
+
+.f-imfellenglishsc { font-family: f-imfellenglishsc; }
+
+.f-imfellenglishsc-s { font-family: f-imfellenglishsc-s; }
+
+@font-face {
+  font-family: f-imfellenglishsc;
+  src: url("webfonts/serif/IMFellEnglishSC/IMFellEnglishSC-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: f-imfellenglishsc-s;
+  src: url("webfonts-latin/serif/IMFellEnglishSC/IMFellEnglishSC-Regular.woff2") format("woff2");
+  font-weight: 400 400;
+  font-style: normal;
   font-display: swap;
 }
 
