@@ -6,7 +6,7 @@ import { NAME, PANGRAM } from './cards/card2.js';
 
 const NB = ' '; // schmales geschütztes Leerzeichen (Zahl + Einheit)
 const SIZES = [44, 32, 24, 18, 14, 11, 9, 7];
-const MUSTER = [
+export const MUSTER = [
   'Typografie ist die Kunst, Schrift so zu ordnen, dass ein Text gern gelesen wird. Ein guter Satz fällt nicht auf: Zeilenlänge, Grad und Durchschuss arbeiten zusammen, bis das Auge ohne Mühe von Zeile zu Zeile findet.',
   'Wie sich eine Schrift im Fließtext schlägt, zeigt sich erst im Zusammenspiel der Buchstaben. Abstände, Ligaturen und Ziffern entscheiden darüber, ob eine Seite ruhig wirkt oder unruhig – und ob man ihr die Schrift ansieht oder nur den Inhalt.',
 ];

@@ -62,11 +62,14 @@ const syncUrl = () => {
   }, 150);
 };
 
-/** URL einer Detailansicht von Node a mit Vergleichsschrift b ('' = ohne), Karte 1. @param {string} a @param {string} b */
-const vsUrl = (a, b) => `${BASE}${a}${query({ vs: b })}#1`;
+/** Detailkarten mit Vergleich (0-basiert): Poster A und Specimen. */
+const VS_COLS = 2;
+
+/** URL einer Detailansicht von Node a mit Vergleichsschrift b ('' = ohne); bleibt auf der aktuellen Karte, wenn sie vergleichbar ist, sonst Karte 1. @param {string} a @param {string} b */
+const vsUrl = (a, b) => `${BASE}${a}${query({ vs: b })}#${state.col < VS_COLS ? state.col + 1 : 1}`;
 
 /**
- * Vergleich (?vs=slug): Poster A der Schrift B liegt über der sichtbaren Karte (nur Karte 1), rechts der Trennlinie.
+ * Vergleich (?vs=slug): dieselbe Karte der Schrift B liegt über der sichtbaren Karte (nur Karten 1 und 2), rechts der Trennlinie.
  * B bekommt den Hero von A, damit dieselben Zeichen übereinanderliegen.
  */
 let vsKey = '';
@@ -75,15 +78,15 @@ function compare() {
   const a = state.nodes[i];
   const b = state.nodes.find((n) => n.slug === state.vs);
   document.querySelector('#vs-end')?.toggleAttribute('hidden', !state.vs);
-  vs.hidden = !(detail.open && a && b && b !== a && card && state.col === 0);
+  vs.hidden = !(detail.open && a && b && b !== a && card && state.col < VS_COLS);
   detail.toggleAttribute('data-vs', !!state.vs); // Achsen-Panel aus (in-data-vs:hidden), sonst liegen A und B nicht übereinander
   if (vs.hidden || !a || !b || !card) return;
-  const key = `${a.slug}|${b.slug}|${a.heroletter}`;
+  const key = `${a.slug}|${b.slug}|${a.heroletter}|${state.col}`;
   if (key !== vsKey) {
     vsKey = key;
     const sec = /** @type {HTMLElement} */ (vs.querySelector('#vs-card'));
     sec.style.cssText = acc(b);
-    sec.innerHTML = content({ ...b, heroletter: a.heroletter }, 0);
+    sec.innerHTML = content({ ...b, heroletter: a.heroletter }, state.col);
     /** @type {HTMLElement} */ (vs.querySelector('#vs-a')).textContent = a.title;
     /** @type {HTMLElement} */ (vs.querySelector('#vs-b')).textContent = b.title;
   }
