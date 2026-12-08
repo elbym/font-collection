@@ -3,6 +3,7 @@ import { BASE, query, state } from '../state.js';
 import { esc } from '../utils/html.js';
 import { heroText } from './cards/card1.js';
 import { acc, tile } from './cards/index.js';
+import { tileDeco } from './deco.js';
 import { current, isOpen } from './detail.js';
 import { go } from './router.js';
 
@@ -18,6 +19,7 @@ export function init(root = document) {
       <a href="${n.slug}/" data-i="${i}" style="${acc(n)}" aria-label="${n.title.replace(/"/g, '&quot;')}" title="${n.title.replace(/"/g, '&quot;')}"
         class="acc relative scroll-mt-24 sm:scroll-mt-12 [container-type:inline-size] [content-visibility:auto] aspect-square rounded-2xl bg-white dark:bg-neutral-900 hover:brightness-95 active:scale-95 transition-transform">
         <div class="${n.family}-s h-full flex items-center justify-center text-[color:var(--accent-ui)]">${tile(n)}<span data-txt class="hidden"></span></div>
+        ${tileDeco(n)}
         <span class="absolute inset-x-3 bottom-2 truncate text-left font-sans text-sm text-neutral-600 dark:text-neutral-300">${esc(n.title)}</span>
       </a>`,
     )

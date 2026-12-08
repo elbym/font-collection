@@ -55,6 +55,9 @@ function route(animate = true) {
   sort.value = state.sort;
   applyFilter();
   applySort();
+  // aktiver Tag als html[data-tag]: schaltet tag-gebundene Deko ein (Warhammer, deco.js)
+  if (state.tag) document.documentElement.dataset.tag = state.tag;
+  else delete document.documentElement.dataset.tag;
   tools.innerHTML = (!state.tag || PILLS.includes(state.tag) ? PILLS : [...PILLS, state.tag])
     .map(
       (p) =>
