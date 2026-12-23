@@ -1,0 +1,15 @@
+title: Mononoki
+url: https://github.com/madmalik/mononoki
+
+tags: Monospace, Coding
+alternatives: [Monoid, Fira Mono, Source Code Pro, Hack]
+
+fontauthor: Matthias Tellen
+fontyear: 2013
+
+heroletter: 1i
+heroword: Quelltext
+color: mediumpurple
+
+content: |
+  Mononoki ist eine Monospace-Schrift für Programmierer mit runden, offenen Formen und klar unterscheidbaren Zeichen wie 0/O und 1/l/I. Sie kommt bewusst ohne Ligaturen aus und wirkt dadurch freundlich, aber nüchtern. Vier Schnitte (Regular, Italic, Bold, Bold Italic) decken den Alltag im Editor ab.

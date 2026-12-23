@@ -1,0 +1,16 @@
+title: Monoid
+url: https://github.com/larsenwork/monoid
+license: SIL Open Font License 1.1 / MIT
+
+tags: Monospace, Coding
+alternatives: [Fira Code, Lilex, Iosevka, Input Mono]
+
+fontauthor: Andreas Larsen
+fontyear: 2015
+
+heroletter: 1i
+heroword: Ligatur
+color: orangered
+
+content: |
+  Monoid ist eine schmale, geometrische Coding-Schrift mit Ligaturen, optimiert für Bitmap-Darstellung auf Bildschirmen ohne Hochauflösung. Durch die geringe Breite passen mehr Zeichen in eine Zeile, die konsequent gleichen Rundungen geben ihr einen technischen, fast konstruierten Charakter. Den leichten Schnitt nennt Monoid „Retina“, er ist für hochauflösende Displays gedacht. Lizenziert wahlweise unter MIT oder OFL.
