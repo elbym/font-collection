@@ -25,8 +25,9 @@ export const card1 = (n) => {
           <div data-axes-target class="h-full flex flex-col gap-[2.5cqw] p-[6cqw] pb-[14cqw] text-left">
             <!-- ponytail: Padding im inneren Div, damit cqw-Werte auf die Plakatbreite (nicht die Karte) beziehen -->
 
-            <p class="text-[3.6cqw] leading-tight">${esc(n.title)}</p>
-            ${meta ? `<p class="text-[2.8cqw] opacity-60">${esc(meta)}</p>` : ''}
+            <p class="text-[3.6cqw] leading-tight truncate">${esc(n.title)}</p>
+            <!-- immer zwei Zeilen hoch (auch leer), damit die Plakate im Vergleich übereinanderliegen -->
+            <p class="h-[2lh] shrink-0 line-clamp-2 text-[2.8cqw] opacity-60">${esc(meta)}</p>
             ${rule}
             <p class="${heroSize} flex-1 min-h-0 flex items-center leading-none whitespace-nowrap text-[color:var(--accent-ui)]"><span data-vt="hero">${esc(hero)}</span></p>
             ${rule}

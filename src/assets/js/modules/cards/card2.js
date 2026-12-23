@@ -52,9 +52,13 @@ const SITE = 'Font Collection elbym';
 // Kleine Texte (Kopfzeilen, Legenden): nie unter 11px
 const SMALL = 'text-[length:max(11px,min(1.3cqw,2.2cqh))]';
 
-/** Kopfzeile wie im Schriftmuster: Linie, darunter drei Spalten. @param {string[]} cols */
-const head = (cols) =>
-  `<div class="grid grid-cols-3 gap-[2cqw] border-t border-current pt-[.6em] ${SMALL} leading-snug">${cols.map((c) => `<p>${esc(c)}</p>`).join('')}</div>`;
+/**
+ * Kopfzeile wie im Schriftmuster: Linie, darunter drei Spalten. Feste Höhe (`height`), auch wenn z. B. die Autoren umbrechen:
+ * sonst rutscht alles darunter und im Vergleich liegen A und B nicht übereinander.
+ * @param {string[]} cols @param {string} [height]
+ */
+const head = (cols, height = 'h-[2lh]') =>
+  `<div class="box-content ${height} shrink-0 grid grid-cols-3 gap-[2cqw] border-t border-current pt-[.6em] ${SMALL} leading-snug">${cols.map((c) => `<p class="line-clamp-2">${esc(c)}</p>`).join('')}</div>`;
 
 /** Fußzeile mit Seitenzahl. @param {string} left @param {number} page */
 const foot = (left, page) =>
@@ -118,20 +122,29 @@ const spread = (n) => {
             .map(
               (w, i) => `
             <div class="min-w-0 overflow-hidden">
-              <p class="${SMALL} opacity-60">${'①②③'[i]} ${label(w)}</p>
+              <p class="${SMALL} opacity-60 truncate">${'①②③'[i]} ${label(w)}</p>
               <p class="${cls(w)} text-[length:min(9cqw,8cqh)] sm:text-[length:min(6cqw,12cqh)] leading-tight">${esc(keep(n, 'ajft'))}</p>
             </div>`,
             )
             .join('')}
           </div>
           <div class="-mt-[1.5cqh] flex-1 min-h-0 flex flex-col gap-[1cqh]">${cuts(n, '④')}</div>
-          <div class="sm:hidden">${waterfall(n, ['text-[length:min(7cqw,4.5cqh)]', 'text-[length:min(4.5cqw,3cqh)]'])}</div>
+          <div class="sm:hidden">${waterfall(n, [
+            'text-[length:min(7cqw,4.5cqh)] h-[3lh] line-clamp-3',
+            'text-[length:min(4.5cqw,3cqh)] h-[2lh] line-clamp-2',
+          ])}</div>
           <p class="sm:hidden flex-1 min-h-0 overflow-hidden text-[length:max(11px,3.6cqw)] leading-[1.35]">${esc(text)}</p>
           ${foot(SITE, 2)}
         </div>
         <div class="hidden sm:flex flex-col gap-[3cqh] min-h-0">
-          <div class="shrink min-h-0 overflow-hidden border-t border-current pt-[1cqh]">${waterfall(n, ['text-[length:min(3.6cqw,6cqh)]', 'text-[length:min(2.4cqw,4cqh)]'])}</div>
-          ${head(cols.map(([l]) => l))}
+          <div class="shrink min-h-0 overflow-hidden border-t border-current pt-[1cqh]">${waterfall(n, [
+            'text-[length:min(3.6cqw,6cqh)] h-[3lh] line-clamp-3',
+            'text-[length:min(2.4cqw,4cqh)] h-[2lh] line-clamp-2',
+          ])}</div>
+          ${head(
+            cols.map(([l]) => l),
+            'h-[1lh]',
+          )}
           <div class="grid grid-cols-3 gap-[2cqw] flex-1 min-h-0">${cols
             .map(([, size]) => `<p class="${size} leading-[1.3] overflow-hidden">${esc(text)}</p>`)
             .join('')}
