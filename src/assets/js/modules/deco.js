@@ -11,6 +11,8 @@ export const DECO_TAG = 'Warhammer';
 const WAX = '#b3201a';
 const PARCHMENT = '#ddd0b3';
 const INK = '#2e2a3e';
+const BONE = { hi: '#fbf3df', mid: PARCHMENT, low: '#96825f', line: '#3d2a1c', hole: '#2a1610' };
+const STEEL = { hi: '#f1e6d0', mid: '#aeb2b9', low: '#555b66', line: '#272a30', hole: '#1b1e23' };
 
 /** Deterministischer Zufall je Schlüssel (mulberry32 über einen String-Hash), damit jedes Siegel bei jedem Laden gleich aussieht. @param {string} key */
 const rng = (key) => {
@@ -42,14 +44,86 @@ const mix = (c, t, to) =>
 const f = (/** @type {number} */ n) => n.toFixed(2);
 const uri = (/** @type {string} */ svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 
-/** Totenkopf im 100er-Raster: Schädel, Augenhöhlen, Nase (Löcher per evenodd, für das Symbol im Siegel). */
-const SKULL_HEAD =
-  'M50 10C27 10 16 27 17 45c1 10 5 15 9 18l2 9c1 5 5 7 10 7l2 7c1 3 4 4 10 4s9-1 10-4l2-7c5 0 9-2 10-7l2-9c4-3 8-8 9-18C84 27 73 10 50 10z';
-const SKULL_EYES = [
-  'M27 47c1-7 9-9 15-5 3 3 2 11-3 14-6 2-13-2-12-9z',
-  'M73 47c-1-7-9-9-15-5-3 3-2 11 3 14 6 2 13-2 12-9z',
+/** Totenkopf im Raster 100 × 108, von vorn: Hirnschädel mit Oberkiefer, Unterkiefer, Augenhöhlen, Nasenöffnung. */
+const CRANIUM =
+  'M50 3C24 3 8 20 8 43c0 9 2 14 6 19 2 3 1 6 0 9 2 5 7 6 13 6 3 2 3 5 5 7 6 3 30 3 36 0 2-2 2-5 5-7 6 0 11-1 13-6-1-3-2-6 0-9 4-5 6-10 6-19C92 20 76 3 50 3z';
+const JAW =
+  'M20 70c1 7 3 10 6 13 2 9 5 14 11 19 5 4 21 4 26 0 6-5 9-10 11-19 3-3 5-6 6-13l-8 6c-1 8-4 12-8 13H36c-4-1-7-5-8-13z';
+const EYE = 'M19 48c1-6 8-8 15-6 6 2 12 3 12 9 0 8-6 14-14 14s-14-7-13-17z';
+const NOSE = 'M50 58c-2 5-8 11-7 15 1 3 5 2 7-1 2 3 6 4 7 1 1-4-5-10-7-15z';
+
+/** Zahnreihe: je Zahn [x, Breite, Höhe]; `dir` 1 wächst nach unten, -1 nach oben. @param {number} y @param {number[][]} row @param {number} dir @param {string} fill @param {string} line */
+const teeth = (y, row, dir, fill, line) =>
+  row
+    .map(([x, w, h]) => {
+      const m = x + w / 2;
+      return `<path d="M${x} ${y}h${w}l${-w * 0.08} ${dir * h * 0.75}Q${m} ${y + dir * h * 1.2} ${f(x + w * 0.08)} ${f(y + dir * h * 0.75)}z" fill="${fill}" stroke="${line}" stroke-width=".7" stroke-linejoin="round"/>`;
+    })
+    .join('');
+const UPPER = [
+  [31.5, 4.4, 6],
+  [35.9, 4.6, 8],
+  [40.5, 4.6, 7.5],
+  [45.1, 4.9, 8.5],
+  [50, 4.9, 8.5],
+  [54.9, 4.6, 7.5],
+  [59.5, 4.6, 8],
+  [64.1, 4.4, 6],
 ];
-const SKULL_NOSE = 'M50 58l-5 10c2 2 4 1 5-1 1 2 3 3 5 1z';
+const LOWER = [
+  [34.5, 4.6, 5.5],
+  [39.1, 4.4, 7],
+  [43.5, 3.3, 6],
+  [46.8, 3.2, 6],
+  [50, 3.2, 6],
+  [53.2, 3.3, 6],
+  [56.5, 4.4, 7],
+  [60.9, 4.6, 5.5],
+];
+
+/**
+ * Plastisch schattierter Schädel als SVG-Inhalt, Licht von oben links.
+ * @param {{ hi: string, mid: string, low: string, line: string, hole: string }} c Glanz, Grundton, Schatten, Kontur, Höhlen
+ */
+const skull = (c) => {
+  const shade = (/** @type {string} */ d, /** @type {number} */ o, /** @type {string} */ col = c.line) =>
+    `<path d="${d}" fill="${col}" fill-opacity="${o}" filter="url(#s)"/>`;
+  const stroke = (
+    /** @type {string} */ d,
+    /** @type {string} */ col,
+    /** @type {number} */ w,
+    /** @type {number} */ o,
+  ) =>
+    `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const eye = `<path d="${EYE}" fill="url(#h)" stroke="${c.line}" stroke-width="1.2"/>${stroke('M20 57c4 8 16 11 23 2', c.hi, 1.3, 0.8)}`;
+  const mirror = (/** @type {string} */ inner) => `${inner}<g transform="matrix(-1 0 0 1 100 0)">${inner}</g>`;
+  return (
+    `<defs><radialGradient id="b" gradientUnits="userSpaceOnUse" cx="36" cy="24" r="84"><stop offset="0" stop-color="${c.hi}"/><stop offset=".45" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.low}"/></radialGradient>` +
+    `<radialGradient id="h" cx=".5" cy=".65" r=".7"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="${c.hole}"/><stop offset="1" stop-color="${c.low}"/></radialGradient>` +
+    `<filter id="s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>` +
+    `<path d="${JAW}" fill="url(#b)" stroke="${c.line}" stroke-width="1.2" stroke-linejoin="round"/>` +
+    `<path d="M29 76h42v18c-8 4-34 4-42 0z" fill="${c.hole}"/>` +
+    shade('M38 97c6 3 18 3 24 0-3 7-21 7-24 0z', 0.3, c.hi) +
+    `<path d="${CRANIUM}" fill="url(#b)" stroke="${c.line}" stroke-width="1.2" stroke-linejoin="round"/>` +
+    // Schläfen, Wangengruben und Schatten unter dem Jochbein
+    mirror(
+      shade('M13 31c-4 10-3 22 4 29 2-9 4-13 0-29z', 0.4) +
+        shade('M15 68c7-1 12 1 15 10-7-2-12-4-15-10z', 0.55) +
+        shade('M17 44c4-9 18-9 29 1-10-3-20-4-29-1z', 0.45) +
+        shade('M15 62c3 5 9 6 14 4-3 5-10 5-14-4z', 0.75, c.hi),
+    ) +
+    shade('M24 18c6-9 22-11 30-7-12 1-20 5-27 14z', 0.75, c.hi) +
+    mirror(eye + stroke('M17 45c4-7 17-8 30 2', c.hi, 1.8, 0.75)) +
+    `<path d="${NOSE}" fill="url(#h)" stroke="${c.line}" stroke-width="1"/>` +
+    stroke('M50 60v11', c.low, 1, 0.9) +
+    teeth(79, UPPER, 1, c.hi, c.line) +
+    teeth(94.5, LOWER, -1, c.mid, c.line) +
+    // Risse und Nähte
+    stroke('M62 5l-3 8 5 6-4 7 2 5M59 26l-5 4', c.line, 0.9, 0.8) +
+    stroke('M14 36l6 3 1 5 5 2', c.line, 0.7, 0.6) +
+    stroke('M46 52c2 2 6 2 8 0M37 75l2-4M63 75l-2-4', c.line, 0.8, 0.55)
+  );
+};
 
 /**
  * Reinheitssiegel als data:-URI, Form je Schlüssel leicht anders (Anzahl Streifen, Wülste, Wachston, Neigung).
@@ -92,18 +166,15 @@ export function seal(key) {
   const wax = r.u(0, 1) < 2 / 3 ? mix(WAX, r.u(0, 0.2), 0) : mix(WAX, r.u(0, 0.08), 255); // mal dunkler, mal heller
   const dark = mix(wax, 0.55, 0),
     light = mix(wax, 0.35, 255),
-    g = d * 0.5,
     ri = R * 0.66,
     rot = r.u(-12, 12); // Stempel nicht ganz gerade eingedrückt
-  const glyph = (/** @type {number} */ dx, /** @type {string} */ c) =>
-    `<g transform="translate(${f(dx)},${f(dx)}) rotate(${rot.toFixed(1)}) translate(${-g / 2},${-g / 2}) scale(${g / 100})"><path fill-rule="evenodd" fill="${c}" d="${SKULL_HEAD}${SKULL_EYES.join('')}${SKULL_NOSE}"/></g>`;
   out.push(
     `<polygon points="${blob}" fill="${wax}" stroke="${dark}" stroke-width="${0.4 * u}"/>` +
       `<circle cx="${-0.3 * u}" cy="${-0.3 * u}" r="${f(ri)}" fill="none" stroke="${dark}" stroke-width="${0.6 * u}"/>` +
       `<circle cx="${0.3 * u}" cy="${0.3 * u}" r="${f(ri)}" fill="none" stroke="${light}" stroke-width="${0.5 * u}"/>` +
       `<circle r="${f(ri)}" fill="${mix(wax, 0.15, 0)}"/>` +
-      glyph(0.6 * u, mix(wax, 0.75, 0)) +
-      glyph(0, PARCHMENT) + // Symbol hell statt Wachs auf Wachs, sonst unlesbar (wie in Grimdark)
+      // Schädel hell statt Wachs auf Wachs, sonst unlesbar (wie in Grimdark)
+      `<g transform="rotate(${rot.toFixed(1)}) scale(${f((d * 0.56) / 100)}) translate(-50 -54)"><path d="${CRANIUM}${JAW}" transform="translate(4 5)" fill="${dark}"/>${skull(BONE)}</g>` +
       `<ellipse cx="${f(-R * 0.45)}" cy="${f(-R * 0.5)}" rx="${f(R * 0.28)}" ry="${f(R * 0.14)}" transform="rotate(-35 ${f(-R * 0.45)} ${f(-R * 0.5)})" fill="#fff" fill-opacity="0.45"/>`,
   );
   // viewBox: Siegel oben (Radius 10), Streifen bis ~19 darunter, bei drei Streifen gefächert bis ~±15
@@ -115,22 +186,13 @@ export function seal(key) {
 /** Totenkopf im Stahlring (Medaillon), metallisch schattiert mit warmem Licht von oben links. */
 export const SKULL = uri(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<defs>
-<radialGradient id="b" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#ecd7b4"/><stop offset=".25" stop-color="#c4c3c3"/><stop offset=".65" stop-color="#8c929d"/><stop offset="1" stop-color="#4a4f58"/></radialGradient>
-<radialGradient id="e" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#5b616b"/><stop offset="1" stop-color="#1f2227"/></radialGradient>
-<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccd2"/><stop offset=".45" stop-color="#7d828c"/><stop offset=".55" stop-color="#5a5f68"/><stop offset="1" stop-color="#a7abb3"/></linearGradient>
-</defs>
+<defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ccd2"/><stop offset=".45" stop-color="#7d828c"/><stop offset=".55" stop-color="#5a5f68"/><stop offset="1" stop-color="#a7abb3"/></linearGradient></defs>
 <ellipse cx="61.5" cy="62.5" rx="54" ry="51" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="5"/>
 <ellipse cx="60" cy="60" rx="54" ry="51" fill="none" stroke="url(#r)" stroke-width="4.5"/>
 <ellipse cx="59.3" cy="59.3" rx="54" ry="51" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
-<g transform="translate(12 10) rotate(-8 48 50) scale(.96)">
-<path d="${SKULL_HEAD}" transform="translate(2.5 3)" fill="#000" fill-opacity=".35"/>
-<path d="${SKULL_HEAD}" fill="url(#b)" stroke="#3b3f46" stroke-width=".8"/>
-${SKULL_EYES.map((p) => `<path d="${p}" fill="url(#e)"/>`).join('')}
-<path d="${SKULL_NOSE}" fill="#2a2d33"/>
-<path d="M30 40c4-6 10-7 14-4" fill="none" stroke="#f3e2c4" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M36 22c6-5 16-6 22-4" fill="none" stroke="#fff3dc" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-<g stroke="#33373d" stroke-width="1.1" stroke-linecap="round"><path d="M38 80c8 2 16 2 24 0"/><path d="M43 74v12M47 75v13M50 75v14M53 75v13M57 74v12"/></g>
+<g transform="translate(60 60) rotate(-8) scale(.83) translate(-50 -54)">
+<path d="${CRANIUM}${JAW}" transform="translate(3 4)" fill="#000" fill-opacity=".35"/>
+${skull(STEEL)}
 </g>
 </svg>`,
 );
