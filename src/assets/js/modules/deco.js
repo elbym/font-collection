@@ -181,35 +181,27 @@ export function seal(key) {
 
 const METAL = 'fill="url(#m)" stroke="#22262d" stroke-width=".9" stroke-linejoin="round"';
 
-/** Linke Schwinge: gerade Federn, fächerförmig von WING_ROOT zu den Spitzen. */
-const WING_ROOT = [30, 30];
-const WING_TIPS = [
-  [-116, -2],
-  [-112, 17],
-  [-103, 36],
-  [-90, 53],
-  [-74, 68],
-  [-56, 82],
-  [-36, 93],
-  [-15, 102],
+/** Linke Schwinge: gerade Oberkante, Federn fächern von einem Sichelbogen aus, die Spitzen liegen auf einem Bogen. */
+const WING_FEATHERS = [
+  'M-152 0H-22L-23 13L-135 17Z',
+  'M-130 23.5L-29 16L-28.5 23L-114 39Z',
+  'M-108 43L-29 26.5L-27 33L-96 57.5Z',
+  'M-87.5 60.5L-25.5 38L-22 44.5L-72.5 75Z',
+  'M-64.5 80.5L-21 47.5L-16.5 54L-47.5 90.5Z',
+  'M-40.5 93L-14 54L-7.5 58L-25.5 94.5Z',
+  'M-16.5 90L-6 58L2 59L-0.5 84.5Z',
 ];
-const feather = (/** @type {number[]} */ [tx, ty]) => {
-  const [x, y] = WING_ROOT;
-  const l = Math.hypot(tx - x, ty - y),
-    ux = (tx - x) / l,
-    uy = (ty - y) / l;
-  // Punkt im Abstand d von der Wurzel, w quer zur Feder (w > 0: Unterseite)
-  const p = (/** @type {number} */ d, /** @type {number} */ w) => `${f(x + ux * d + uy * w)} ${f(y + uy * d - ux * w)}`;
-  return (
-    `<path d="M${p(20, -3)}L${p(l - 7, -8)}L${p(l, -3)}L${p(l, 3)}L${p(l - 7, 8)}L${p(20, 3)}Z" fill="#cfd4da" stroke="#22262d" stroke-width="1.6"/>` +
-    `<path d="M${p(20, 0)}L${p(l, 0)}L${p(l, 3)}L${p(l - 7, 8)}L${p(20, 3)}Z" fill="#7b828d"/>`
-  );
-};
+const WING_ROOT = 'M-26 0H4C-7 5 -13 14 -12 23C-11 35 0 43 14 42V59C-9 59 -29 44 -31 21C-31.5 13 -29 5 -26 0Z';
 const WING =
-  [...WING_TIPS].reverse().map(feather).join('') +
-  '<path d="M16 2L-32 10L-122 -18L-102 6L-32 30L16 34Z" fill="url(#m)" stroke="#22262d" stroke-width="1.6"/>' +
-  '<path d="M14 9L-32 17L-110 -9" fill="none" stroke="#f4f6f8" stroke-width="3"/>' +
-  '<path d="M14 25L-32 23L-100 1" fill="none" stroke="#3d434d" stroke-width="1.6"/>';
+  [...WING_FEATHERS, WING_ROOT]
+    .map(
+      (d) =>
+        `<path d="${d}" transform="translate(0 3)" fill="#4a505a" stroke="#22262d" stroke-width="1.6" stroke-linejoin="round"/>` +
+        `<path d="${d}" fill="url(#w)" stroke="#22262d" stroke-width="1.6" stroke-linejoin="round"/>`,
+    )
+    .join('') + '<path d="M-143 3.5H-14" fill="none" stroke="#f4f6f8" stroke-width="2.4"/>';
+/** Schwinge nach außen gerückt, damit das Zahnrad den Sichelbogen nicht verdeckt; der Steg schließt die Lücke. */
+const SHIFTED_WING = `<g transform="translate(-22 0)">${WING}</g><path d="M-24 42H-4V59H-24Z" fill="url(#w)" stroke="#22262d" stroke-width="1.6"/>`;
 
 const cable = (/** @type {string} */ d) =>
   `<path d="${d}" fill="none" stroke="#1b1e23" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8b929c" stroke-width="4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#1b1e23" stroke-width="4.5" stroke-dasharray=".8 2.4"/>`;
@@ -247,11 +239,11 @@ const AUGMETICS =
 
 /** Geflügelter Cyborg-Schädel in Silber. */
 export const SKULL = uri(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-126 -24 352 186">` +
-    '<defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="40" y2="110"><stop offset="0" stop-color="#d8dce1"/><stop offset=".45" stop-color="#8a919c"/><stop offset=".6" stop-color="#6a717c"/><stop offset="1" stop-color="#aab0b9"/></linearGradient>' +
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-178 -24 456 186">` +
+    '<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="-140" y1="0" x2="-40" y2="95"><stop offset="0" stop-color="#eef0f3"/><stop offset=".5" stop-color="#b9bfc7"/><stop offset="1" stop-color="#8a919c"/></linearGradient><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="40" y2="110"><stop offset="0" stop-color="#d8dce1"/><stop offset=".45" stop-color="#8a919c"/><stop offset=".6" stop-color="#6a717c"/><stop offset="1" stop-color="#aab0b9"/></linearGradient>' +
     '<radialGradient id="l" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffd7c4"/><stop offset=".3" stop-color="#ff3b22"/><stop offset="1" stop-color="#4a0500"/></radialGradient></defs>' +
     '<g filter="drop-shadow(0 2px 2px rgba(0,0,0,.45))">' +
-    mirror(WING) +
+    mirror(SHIFTED_WING) +
     COG +
     cable('M18 100C0 112 6 138 26 142') +
     cable('M82 100C102 114 92 138 74 142') +
@@ -265,7 +257,7 @@ export const SKULL = uri(
 export const tileDeco = (n) =>
   n.tags?.includes(DECO_TAG)
     ? `<span aria-hidden="true" class="pointer-events-none absolute inset-0 hidden [html[data-tag=Warhammer]_&]:block">
-        <img alt="" src="${SKULL}" class="absolute left-[2cqw] top-[2cqw] w-[42cqw]">
+        <img alt="" src="${SKULL}" class="absolute left-[2cqw] top-[2cqw] w-[48cqw]">
         <img alt="" src="${seal(n.slug)}" class="absolute right-[2cqw] top-[1cqw] w-[30cqw] rotate-6">
       </span>`
     : '';
@@ -275,6 +267,6 @@ export const cardDeco = (n, c) =>
   n.tags?.includes(DECO_TAG)
     ? `<span aria-hidden="true" class="pointer-events-none absolute inset-0 hidden [html[data-tag=Warhammer]_&]:block print:!hidden">
         <img alt="" src="${seal(`${n.slug}-${c}`)}" class="absolute left-[3cqw] top-0 w-[max(4.5rem,min(12cqw,16cqh))] -rotate-6">
-        <img alt="" src="${SKULL}" class="absolute bottom-[2cqh] right-[2cqw] w-[max(7rem,min(22cqw,28cqh))]">
+        <img alt="" src="${SKULL}" class="absolute bottom-[2cqh] right-[2cqw] w-[max(9rem,min(28cqw,36cqh))]">
       </span>`
     : '';
